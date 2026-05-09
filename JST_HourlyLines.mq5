@@ -1,5 +1,7 @@
 ﻿#property indicator_chart_window
 
+input ENUM_TIMEFRAMES   input_period = PERIOD_M5;
+
 input color input_bar_color = C'60, 60, 60'; // 正解：濃いグレー
 input ENUM_LINE_STYLE input_bar_style = STYLE_DASHDOTDOT;
 input int input_bar_width = 1;
@@ -28,6 +30,11 @@ int OnCalculate(const int rates_total, // ローソク足の総数
                 const int &spread[]) // スプレッド
 {
    ArrayFree(obj_list);
+
+   // 指定の時間軸より上位足はindicatorを非表示
+   if(Period() > input_period){
+      return(rates_total);
+   }
 
    // 時系列を「最新がインデックス0」に設定
    ArraySetAsSeries(time, true);
